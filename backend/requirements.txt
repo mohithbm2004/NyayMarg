@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+psycopg2-binary
+pandas
+faiss-cpu
+sentence-transformers
+python-dotenv
+numpy
