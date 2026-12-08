@@ -1,0 +1,189 @@
+## 🚀 Antigravity Backend Integration Prompt — NyayMarg
+
+### 🎯 Objective
+
+I have generated realistic synthetic datasets and placed them in my project root:
+
+* `courts.csv`
+* `judges.csv`
+* `cases.csv`
+
+Your task is to:
+
+1. Create PostgreSQL schema
+2. Import CSV data into DB
+3. Replace all mock/data logic with DB queries
+4. Ensure all APIs fetch data from PostgreSQL
+
+---
+
+## 🧱 DATABASE DESIGN
+
+### 1. Courts Table
+
+Fields:
+
+* court_id (PK)
+* court_name
+* city
+* state
+* court_type
+* judge_strength
+* pending_cases
+* monthly_filing_rate
+* monthly_disposal_rate
+* avg_disposal_time_days
+* infrastructure_score
+* digitization_level
+* backlog_rate
+* utilization_rate
+* efficiency_score
+* backlog_risk_score
+* risk_category
+
+---
+
+### 2. Judges Table
+
+Fields:
+
+* judge_id (PK)
+* judge_name
+* court_id (FK → courts)
+* court_name
+* state
+* specialization
+* experience_years
+* cases_handled
+* avg_judgment_time_days
+* reversal_rate
+* bias_index
+* rating_score
+
+---
+
+### 3. Cases Table
+
+Fields:
+
+* case_id (PK)
+* case_title
+* case_number
+* court_id (FK → courts)
+* court_name
+* state
+* judge_id (FK → judges)
+* case_type
+* status
+* filing_date
+* hearing_count
+* complexity_score
+* case_value_lakhs
+* days_pending
+* public_interest
+* law_id
+* outcome
+* case_summary
+* judgment_text
+
+---
+
+## ⚡ DATA INGESTION
+
+* Use PostgreSQL `COPY` for fast import
+* Ensure correct types (INT, FLOAT, TEXT, DATE, BOOLEAN)
+* Handle UUIDs properly
+
+---
+
+## 🔗 RELATIONSHIPS
+
+* courts (1) → judges (many)
+* courts (1) → cases (many)
+* judges (1) → cases (many)
+
+---
+
+## 🚀 REQUIRED INDEXES
+
+```sql
+CREATE INDEX idx_courts_state ON courts(state);
+CREATE INDEX idx_courts_type ON courts(court_type);
+
+CREATE INDEX idx_judges_court ON judges(court_id);
+
+CREATE INDEX idx_cases_court ON cases(court_id);
+CREATE INDEX idx_cases_judge ON cases(judge_id);
+CREATE INDEX idx_cases_type ON cases(case_type);
+CREATE INDEX idx_cases_status ON cases(status);
+```
+
+---
+
+## 🌐 API ENDPOINTS (IMPLEMENT USING DB)
+
+### Courts
+
+* GET `/api/v1/courts/` → filtering (state, court_type, risk)
+* GET `/api/v1/courts/stats/summary`
+* GET `/api/v1/courts/stats/risk-map`
+* GET `/api/v1/courts/{court_id}`
+* POST `/api/v1/courts/predict-risk` (use computation, not DB)
+
+---
+
+### Judges
+
+* GET `/api/v1/judges/`
+* GET `/api/v1/judges/leaderboard`
+* GET `/api/v1/judges/stats/bias-analysis`
+* GET `/api/v1/judges/stats/performance`
+* GET `/api/v1/judges/{judge_id}`
+* GET `/api/v1/judges/{judge_id}/cases`
+
+---
+
+### Cases
+
+* GET `/api/v1/cases/`
+* POST `/api/v1/cases/`
+* GET `/api/v1/cases/stats/summary`
+* GET `/api/v1/cases/stats/pendency`
+* GET `/api/v1/cases/search`
+* GET `/api/v1/cases/{case_id}`
+
+---
+
+### Precedent (Similarity Search)
+
+* POST `/api/v1/similar/search`
+* GET `/api/v1/similar/cases`
+* GET `/api/v1/similar/cases/{case_id}`
+
+Use:
+
+* case_summary + judgment_text for embeddings
+* FAISS or vector search
+
+---
+
+## ⚠️ IMPORTANT RULES
+
+* DO NOT use mock data or in-memory lists
+* ALL APIs must query PostgreSQL
+* Use pagination (LIMIT/OFFSET)
+* Use JOINs for relational queries
+* Ensure filtering is SQL-based
+
+---
+
+## 🎯 FINAL OUTPUT EXPECTED
+
+* PostgreSQL schema (SQL or ORM)
+* Data ingestion scripts
+* Fully DB-driven FastAPI endpoints
+* Clean modular service layer
+
+---
+
+Make the system production-ready, scalable, and efficient.
